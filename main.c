@@ -1,7 +1,7 @@
 /**
  * @file main.c
  * @brief Модульна контрольна робота. Варіант №2.
- * @details Реалізація завдань 1–10 мовою C.
+ * @details Реалізація завдань 1–11 мовою C.
  */
 
 #include <stdio.h>
@@ -192,5 +192,31 @@ int main(void)
     printf("Maximum: %d\n", maxValue);
     printf("Sum: %d\n", minValue + maxValue);
 
+    /* Завдання 11. Пошук найбільшого з трьох дійсних чисел. */
+    float first, second, third, maximum;
+
+    /* Зчитуємо три числа типу float та перевіряємо введення. */
+    printf("\nTask 11:\nEnter three numbers: ");
+
+    if (scanf("%f %f %f", &first, &second, &third) != 3)
+    {
+        printf("Invalid input.\n");
+        return 1;
+    }
+
+    /* Приймаємо перше число за початковий максимум. */
+    maximum = first;
+
+    /* Послідовно порівнюємо решту чисел із поточним максимумом. */
+    if (second > maximum)
+        maximum = second;
+
+    if (third > maximum)
+        maximum = third;
+
+    /* Виводимо найбільше з трьох введених чисел. */
+    printf("Maximum: %g\n", maximum);
+
     return 0;
 }
+
